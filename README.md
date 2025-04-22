@@ -204,4 +204,4 @@ Some of the key metrics are listed below:
    `echo.triggers.sync.failedUpdateCount`, and  
    `echo.triggers.sync.removeFailCount`  
     Indicates a failure during trigger synchronization. This likely means there are pipeline with invalid CRON expressions which will not trigger.  
-    `echo` logs should provide additional information as to the cause of the issue
+    `echo` logs should provide additional information as to the cause of the issue 
