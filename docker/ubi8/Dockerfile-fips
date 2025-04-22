@@ -1,15 +1,14 @@
 FROM registry.access.redhat.com/ubi8/ubi:8.8 as java-builder
+LABEL maintainer="OpsMx"
 
-# ARG JAVA_PACKAGE=java-17-openjdk-jmods
-ARG JAVA_PACKAGE=java-17-openjdk
+ARG JAVA_PACKAGE=java-17-openjdk-jmods
+#ARG JAVA_PACKAGE=java-17-openjdk
 RUN yum -y update && \
     yum -y install --nodocs ${JAVA_PACKAGE} && \
     yum clean all && \
     rm -rf /var/cache/yum
 
 # Build a custom JRE.
-# For now, we will include all modules.  We could try to remove the ones
-# we don't need to reduce image size and security attack surface.
 WORKDIR /jrebuild
 RUN java --list-modules | cut -d'@' -f1 > modules
 RUN jlink --output runtime --add-modules `paste -sd, - < modules` --compress 2 --vm server
