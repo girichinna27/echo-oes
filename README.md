@@ -33,7 +33,7 @@ The following high level diagram shows how events flow through `echo`:
 7. `echo` can also send events to any URL (à la webhook style)
 
 
-## Outgoing Events
+### Outgoing Events
 
 `Echo` provides integrations for outgoing notifications in the `echo-notifications` package via:
 
