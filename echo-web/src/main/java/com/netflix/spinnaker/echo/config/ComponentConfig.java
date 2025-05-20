@@ -16,12 +16,15 @@
 
 package com.netflix.spinnaker.echo.config;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.collect.ImmutableList;
 import com.netflix.spectator.api.Registry;
+import com.netflix.spinnaker.echo.jackson.EchoObjectMapper;
 import com.netflix.spinnaker.fiat.shared.EnableFiatAutoConfig;
 import com.netflix.spinnaker.filters.AuthenticatedRequestFilter;
 import com.netflix.spinnaker.kork.web.interceptors.MetricsInterceptor;
 import java.util.List;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
@@ -64,5 +67,11 @@ public class ComponentConfig implements WebMvcConfigurer {
         new FilterRegistrationBean(new AuthenticatedRequestFilter(true, true, false));
     frb.setOrder(Ordered.HIGHEST_PRECEDENCE);
     return frb;
+  }
+
+  @ConditionalOnMissingBean(ObjectMapper.class)
+  @Bean
+  ObjectMapper objectMapper() {
+    return EchoObjectMapper.getInstance();
   }
 }

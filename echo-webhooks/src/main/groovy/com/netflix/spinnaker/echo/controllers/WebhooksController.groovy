@@ -50,8 +50,8 @@ class WebhooksController {
   ScmWebhookHandler scmWebhookHandler
 
   @RequestMapping(value = '/webhooks/{type}/{source}', method = RequestMethod.POST)
-  WebhooksController.WebhookResponse forwardEvent(@PathVariable String type,
-                                                  @PathVariable String source,
+  WebhooksController.WebhookResponse forwardEvent(@PathVariable(value = "type") String type,
+                                                  @PathVariable(value = "source") String source,
                                                   @RequestBody String rawPayload,
                                                   @RequestHeader HttpHeaders headers) {
     Event event = new Event()
@@ -115,7 +115,7 @@ class WebhooksController {
   }
 
   @RequestMapping(value = '/webhooks/{type}', method = RequestMethod.POST)
-  WebhooksController.WebhookResponse forwardEvent(@PathVariable String type,
+  WebhooksController.WebhookResponse forwardEvent(@PathVariable(value = "type") String type,
                                                   @RequestBody Map postedEvent,
                                                   @RequestHeader HttpHeaders headers) {
     Event event = new Event()
@@ -136,7 +136,7 @@ class WebhooksController {
   }
 
   @RequestMapping(value = '/webhooks/cdevents/{source}', method = RequestMethod.POST)
-  ResponseEntity<Void> forwardEvent(@PathVariable String source,
+  ResponseEntity<Void> forwardEvent(@PathVariable(value = "source") String source,
                                     @RequestBody CloudEvent cdevent,
                                     @RequestHeader HttpHeaders headers) {
     log.info("CDEvents Webhook received with source ${source} and with event type ${cdevent.getType()}")

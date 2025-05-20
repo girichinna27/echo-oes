@@ -34,7 +34,8 @@ public class ValidationController {
 
   @RequestMapping(value = "/validateCronExpression", method = RequestMethod.GET)
   @ResponseStatus(value = HttpStatus.OK)
-  public Map<String, Object> validateCronExpression(@RequestParam String cronExpression) {
+  public Map<String, Object> validateCronExpression(
+      @RequestParam(value = "cronExpression") String cronExpression) {
     ImmutableMap.Builder<String, Object> mapBuilder = ImmutableMap.builder();
 
     try {

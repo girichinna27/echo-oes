@@ -109,7 +109,7 @@ public class NotificationController {
       consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE,
       produces = MediaType.APPLICATION_JSON_VALUE)
   public ResponseEntity<String> processCallback(
-      @PathVariable String source, RequestEntity<String> request) {
+      @PathVariable(value = "source") String source, RequestEntity<String> request) {
     return interactiveNotificationCallbackHandler.processCallback(source, request);
   }
 

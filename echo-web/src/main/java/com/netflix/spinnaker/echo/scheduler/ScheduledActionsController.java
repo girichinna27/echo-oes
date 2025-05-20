@@ -131,7 +131,7 @@ public class ScheduledActionsController {
 
   @RequestMapping(value = "/scheduledActions/{id}", method = RequestMethod.DELETE)
   @ResponseStatus(HttpStatus.ACCEPTED)
-  public TriggerDescription deleteScheduledAction(@PathVariable String id)
+  public TriggerDescription deleteScheduledAction(@PathVariable(value = "id") String id)
       throws SchedulerException {
     org.quartz.CronTrigger trigger =
         (CronTrigger) scheduler.getTrigger(triggerKey(id, USER_TRIGGER_GROUP));

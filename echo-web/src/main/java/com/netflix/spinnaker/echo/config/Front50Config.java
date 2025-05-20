@@ -23,6 +23,7 @@ import com.netflix.spinnaker.echo.services.Front50Service;
 import com.netflix.spinnaker.okhttp.SpinnakerRequestInterceptor;
 import com.netflix.spinnaker.retrofit.Slf4jRetrofitLogger;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -48,7 +49,7 @@ public class Front50Config {
 
   @Bean
   public Front50Service front50Service(
-      Endpoint front50Endpoint,
+      @Qualifier("front50Endpoint") Endpoint front50Endpoint,
       OkHttpClientProvider clientProvider,
       LogLevel retrofitLogLevel,
       SpinnakerRequestInterceptor spinnakerRequestInterceptor) {

@@ -33,7 +33,6 @@ subprojects {
 
   if ([korkVersion, fiatVersion].find { it.endsWith("-SNAPSHOT") }) {
     repositories {
-      mavenLocal()
        maven{
           url = "NEXUS_URL"
           credentials {
@@ -70,6 +69,9 @@ subprojects {
         jvmArgs '-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=8189'
       }
     }
+    tasks.withType(JavaCompile).configureEach {
+      options.compilerArgs << "-parameters"
+    }
   }
 
   if (name != "echo-bom" && name != "echo-api") {
@@ -96,7 +98,8 @@ subprojects {
       implementation "net.logstash.logback:logstash-logback-encoder"
       implementation "org.springframework.boot:spring-boot-properties-migrator"
       implementation("com.jcraft:jsch:0.1.55")
-
+      implementation "org.springframework.boot:spring-boot-starter-actuator"
+      implementation "io.micrometer:micrometer-registry-prometheus"
       testImplementation "org.spockframework:spock-core"
 
       testImplementation "org.springframework.boot:spring-boot-starter-test"

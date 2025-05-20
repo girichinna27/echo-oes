@@ -24,6 +24,7 @@ import com.netflix.spinnaker.echo.scheduler.actions.pipeline.TriggerListener
 import com.netflix.spinnaker.kork.sql.config.DefaultSqlConfiguration
 import com.squareup.okhttp.OkHttpClient
 import org.quartz.JobDetail
+import org.springframework.beans.factory.annotation.Qualifier
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression
 import org.springframework.boot.autoconfigure.quartz.QuartzAutoConfiguration
@@ -71,7 +72,7 @@ class SchedulerConfiguration {
   @ConditionalOnExpression('${scheduler.pipeline-configs-poller.enabled:true}')
   SimpleTriggerFactoryBean syncJobTriggerBean(
     @Value('${scheduler.pipeline-configs-poller.polling-interval-ms:60000}') long intervalMs,
-    JobDetail pipelineSyncJobBean
+    @Qualifier("pipelineSyncJobBean") JobDetail pipelineSyncJobBean
   ) {
     SimpleTriggerFactoryBean triggerBean = new SimpleTriggerFactoryBean()
 
