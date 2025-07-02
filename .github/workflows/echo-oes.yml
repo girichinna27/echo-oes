@@ -57,7 +57,7 @@ jobs:
           sed -e 's|NEXUS_URL|${{ secrets.NEXUS_URL }}|' -i settings.gradle
           sed -e 's|NEXUS_URL|${{ secrets.NEXUS_URL }}|' -i build.gradle
             
-          ./gradlew --no-daemon -PenableCrossCompilerPlugin=true rosco-web:installDist -x test 
+          ./gradlew --no-daemon -PenableCrossCompilerPlugin=true echo-web:installDist -x test 
 
       - name: Docker Build and Push (FIPS)
         uses: docker/build-push-action@v5
