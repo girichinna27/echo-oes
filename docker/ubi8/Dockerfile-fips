@@ -4,7 +4,7 @@
 FROM registry.access.redhat.com/ubi8/ubi:8.8 AS java-builder
 LABEL maintainer="OpsMx"
 
-ARG JAVA_PACKAGE=java-17-openjdk-jmods
+ARG JAVA_PACKAGE=java-17-openjdk-jmods-17.0.16.0.8
 
 RUN yum -y update && \
     yum -y install --nodocs ${JAVA_PACKAGE} && \
