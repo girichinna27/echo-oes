@@ -80,7 +80,7 @@ jobs:
         uses: docker/build-push-action@v5
         with:
           context: .
-          file: docker/ubi8/Dockerfile-dev
+          file: docker/ubi8/Dockerfile-dev-1
           push: false
           platforms: linux/amd64
           build-args: |
