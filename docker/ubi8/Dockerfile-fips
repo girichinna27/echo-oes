@@ -27,7 +27,6 @@ ENV JAVA_HOME=/opsmx-java-runtime \
     CONF_DIR=/opsmx/conf \
     SERVICE_PLUGIN_PATH=/opt/echo/plugins 
   
-   
 # Create user and necessary directories
 RUN useradd -m spinnaker && mkdir -p $SERVICE_PLUGIN_PATH
 
@@ -41,7 +40,7 @@ COPY echo-web/build/install/echo /opt/echo
   && dnf clean all \                                                                            
   && dnf -y install python3.12 python3.12-pip \
   && dnf -y upgrade python3.12  python3-setuptools \
-  && rpm -q  python3-urllib3 libxml2 openldap sqlite-libs python3-pip-wheel python3-requests python3-rpm  python3-setuptools-wheel python3.12 \
+  && rpm -q  python3-urllib3 libxml2 openldap sqlite-libs python3-pip-wheel python3-requests python3-rpm  python3-setuptools-wheel-39.2.0-9.el8_10 python3.12 \
   && dnf clean all
 
 # Install CVE fixed packages manually
