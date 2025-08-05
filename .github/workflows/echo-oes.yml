@@ -2,10 +2,23 @@ name: Branch Build Echo 1.33.x
 
 on:
   workflow_call:
+  workflow_dispatch: 
+    inputs:
+      CUSTOMPLUGIN_RELEASE_NAME:
+        # Friendly description to be shown in the UI instead of 'name'
+        description: 'CUSTOMPLUGIN_RELEASE_NAME'
+        # Default value if no value is explicitly provided
+        default: 'v4.isd-spin-2025.08.00-rc1' 
+        #default: 'v4.0-OPA-failOpen-changes-Nov13New'
+        # Input has to be provided for the workflow to run
+        required: false
+        # The data type of the input
+        type: string
   push:
     branches:
     - OES-1.33.x
- 
+    
+    
 env:
   GRADLE_OPTS: -Dorg.gradle.daemon=false -Xmx6g -Xms6g
   CONTAINER_REGISTRY: quay.io/opsmxpublic
@@ -34,15 +47,15 @@ jobs:
       - name: Prepare build variables
         id: build_variables
         run: |
-          CUSTOMPLUGIN_RELEASE_PREFIX_VERSION=v4.isd-spin-2025.08.00-rc1
+          CUSTOMPLUGIN_RELEASE_NAME=v4.isd-spin-2025.08.00-rc1
           CUSTOMPLUGIN_RELEASEORG=opsmx
           CUSTOMPLUGIN_RELEASEREPO=armory-observability-plugin
-          CUSTOMPLUGIN_RELEASE_VERSION=v1.0.1
+          CUSTOMPLUGIN_RELEASE_ZIP_VERSION=v1.0.1
           CUSTOMPLUGIN_RELEASE_SRC_VERSION=v1.0.6
-          echo "CUSTOMPLUGIN_RELEASE_PREFIX_VERSION=$CUSTOMPLUGIN_RELEASE_PREFIX_VERSION" >> $GITHUB_OUTPUT
+          echo "CUSTOMPLUGIN_RELEASE_NAME=$CUSTOMPLUGIN_RELEASE_NAME" >> $GITHUB_OUTPUT
           echo "CUSTOMPLUGIN_RELEASEORG=$CUSTOMPLUGIN_RELEASEORG" >> $GITHUB_OUTPUT
           echo "CUSTOMPLUGIN_RELEASEREPO=$CUSTOMPLUGIN_RELEASEREPO" >> $GITHUB_OUTPUT
-          echo "CUSTOMPLUGIN_RELEASE_VERSION=$CUSTOMPLUGIN_RELEASE_VERSION" >> $GITHUB_OUTPUT
+          echo "CUSTOMPLUGIN_RELEASE_ZIP_VERSION=$CUSTOMPLUGIN_RELEASE_ZIP_VERSION" >> $GITHUB_OUTPUT
           echo "CUSTOMPLUGIN_RELEASE_SRC_VERSION=$CUSTOMPLUGIN_RELEASE_SRC_VERSION" >> $GITHUB_OUTPUT
           echo "REPO=ubi8-echo-cve" >> $GITHUB_OUTPUT
           echo "VERSION=1.33.3" >> $GITHUB_OUTPUT
@@ -78,10 +91,10 @@ jobs:
           platforms: linux/amd64
           build-args: |
             TARGETARCH=amd64
-            CUSTOMPLUGIN_RELEASE_PREFIX_VERSION=${{ steps.build_variables.outputs.CUSTOMPLUGIN_RELEASE_PREFIX_VERSION }}
+            CUSTOMPLUGIN_RELEASE_NAME=${{ steps.build_variables.outputs.CUSTOMPLUGIN_RELEASE_NAME }}
             CUSTOMPLUGIN_RELEASEORG=${{ steps.build_variables.outputs.CUSTOMPLUGIN_RELEASEORG }}
             CUSTOMPLUGIN_RELEASEREPO=${{ steps.build_variables.outputs.CUSTOMPLUGIN_RELEASEREPO }}
-            CUSTOMPLUGIN_RELEASE_VERSION=${{ steps.build_variables.outputs.CUSTOMPLUGIN_RELEASE_VERSION }}
+            CUSTOMPLUGIN_RELEASE_ZIP_VERSION=${{ steps.build_variables.outputs.CUSTOMPLUGIN_RELEASE_ZIP_VERSION }}
             CUSTOMPLUGIN_RELEASE_SRC_VERSION=${{ steps.build_variables.outputs.CUSTOMPLUGIN_RELEASE_SRC_VERSION}}
           tags: |
             ${{ env.CONTAINER_REGISTRY }}/${{ steps.build_variables.outputs.REPO }}:${{ steps.build_variables.outputs.VERSION }}-${{ steps.build_variables.outputs.GITHASH }}-${{ steps.build_variables.outputs.BUILDDATE }}
