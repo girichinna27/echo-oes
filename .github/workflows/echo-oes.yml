@@ -9,7 +9,6 @@ on:
         description: 'CUSTOMPLUGIN_RELEASE_NAME'
         # Default value if no value is explicitly provided
         default: 'v4.isd-spin-2025.08.00-rc1' 
-        #default: 'v4.0-OPA-failOpen-changes-Nov13New'
         # Input has to be provided for the workflow to run
         required: false
         # The data type of the input
@@ -17,7 +16,6 @@ on:
   push:
     branches:
     - OES-1.33.x
-    
     
 env:
   GRADLE_OPTS: -Dorg.gradle.daemon=false -Xmx6g -Xms6g
@@ -47,7 +45,7 @@ jobs:
       - name: Prepare build variables
         id: build_variables
         run: |
-          CUSTOMPLUGIN_RELEASE_NAME=v4.isd-spin-2025.08.00-rc1
+          CUSTOMPLUGIN_RELEASE_NAME=${{ github.event.inputs.CUSTOMPLUGIN_RELEASE_NAME }}
           CUSTOMPLUGIN_RELEASEORG=opsmx
           CUSTOMPLUGIN_RELEASEREPO=armory-observability-plugin
           CUSTOMPLUGIN_RELEASE_ZIP_VERSION=v1.0.1
