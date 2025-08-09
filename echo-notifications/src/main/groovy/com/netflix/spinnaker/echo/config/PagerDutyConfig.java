@@ -22,6 +22,7 @@ import com.netflix.spinnaker.echo.pagerduty.PagerDutyService;
 import com.netflix.spinnaker.retrofit.Slf4jRetrofitLogger;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -41,7 +42,7 @@ public class PagerDutyConfig {
   }
 
   @Bean
-  PagerDutyService pagerDutyService(
+  PagerDutyService pagerDutyService(@Qualifier("pagerDutyEndpoint")
       Endpoint pagerDutyEndpoint, Client retrofitClient, RestAdapter.LogLevel retrofitLogLevel) {
     log.info("Pager Duty service loaded");
 
