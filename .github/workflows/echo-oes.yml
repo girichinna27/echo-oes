@@ -102,12 +102,12 @@ jobs:
         uses: docker/build-push-action@v5
         with:
           context: .
-          file: docker/ubi8/Dockerfile-dev-1
+          file: docker/ubi8/Dockerfile-dev
           push: false
           platforms: linux/amd64
           build-args: |
             TARGETARCH=amd64
-            CUSTOMPLUGIN_RELEASE_PREFIX_VERSION=v4.isd-spin-2025.08.00-rc1
+            CUSTOMPLUGIN_RELEASE_PREFIX_VERSION=4.isd-spin-2025.08.00-rc1
             CUSTOMPLUGIN_RELEASEORG=opsmx
             CUSTOMPLUGIN_RELEASEREPO=armory-observability-plugin
             CUSTOMPLUGIN_RELEASE_VERSION=1.0.1
