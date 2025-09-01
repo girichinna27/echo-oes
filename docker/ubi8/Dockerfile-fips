@@ -43,7 +43,7 @@ COPY echo-web/build/install/echo /opt/echo
   && yum install libarchive-3.3.3-6.el8_10  -y \
   && dnf -y install python3.12 python3.12-pip \
   && dnf -y upgrade python3.12  \
- && yum update platform-python-setuptools-39.2.0-8.el8_10 libarchive-3.3.3-6.el8_10  \
+ ## && yum update platform-python-setuptools-39.2.0-8.el8_10 libarchive-3.3.3-6.el8_10  \
   && rpm -q  python3-urllib3 libxml2 openldap sqlite-libs python3-pip-wheel python3-requests python3-rpm  python3-setuptools-wheel-39.2.0-9.el8_10 python3.12 \
   && dnf clean all
 
