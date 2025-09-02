@@ -41,6 +41,10 @@ RUN dnf -y install \
       gmp-6.1.2-11.el8 \
   && dnf -y update \
       gnutls python3-idna python3-urllib3 libxml2 openldap sqlite-libs \
+      platform-python-3.6.8-70.el8_10 \
+      platform-python-setuptools-39.2.0-8.el8_10 \
+      python3.12 python3.12-pip python3.12-setuptools \
+  &&  yum install libarchive-3.3.3-6.el8_10  -y \
   && dnf -y install python3.12 python3.12-pip python3.12-setuptools \
   && dnf -y upgrade python3.12 \
   && python3.12 -m pip install --no-cache-dir --upgrade pip setuptools \
