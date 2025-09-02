@@ -34,7 +34,6 @@ RUN useradd -m spinnaker && mkdir -p $SERVICE_PLUGIN_PATH
 COPY --from=java-builder /jrebuild/runtime /opsmx-java-runtime
 COPY echo-web/build/install/echo /opt/echo
 
-
 RUN dnf -y install \
       git bash curl wget unzip tar openssl net-tools nettle glibc binutils \
       bzip2-libs-1.0.6-28.el8_10 \
@@ -46,8 +45,8 @@ RUN dnf -y install \
       python3-setuptools-wheel python3-setuptools python3.12-setuptools \
   && dnf -y install python3.12 python3.12-pip \
   && dnf -y upgrade python3.12 \
-  && python3.12 -m pip install --no-cache-dir --upgrade pip setuptools setuptools-wheel \
-  && python3.12 -c "import setuptools; print('setuptools:', setuptools.__version__)" \
+  && python3.12 -m pip install --no-cache-dir --upgrade pip setuptools \
+  && python3.12 -c "import setuptools; print('✅ setuptools version:', setuptools.__version__)" \
   && rpm -q \
       python3-urllib3 libxml2 openldap sqlite-libs \
       python3-pip-wheel python3-requests python3-rpm \
