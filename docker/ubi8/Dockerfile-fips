@@ -36,24 +36,37 @@ COPY echo-web/build/install/echo /opt/echo
 
 RUN dnf -y install \
       git bash curl wget unzip tar openssl net-tools nettle glibc binutils \
+      libxml2 openldap sqlite-libs gnutls \
       bzip2-libs-1.0.6-28.el8_10 \
       ca-certificates-2024.2.69_v8.0.303-80.0.el8_10 \
       gmp-6.1.2-11.el8 \
-  && dnf -y update \
-      gnutls python3-idna python3-urllib3 libxml2 openldap sqlite-libs \
-      platform-python-3.6.8-70.el8_10 \
-      platform-python-setuptools-39.2.0-8.el8_10 \
-      python3.12 python3.12-pip python3.12-setuptools \
-  &&  yum install libarchive-3.3.3-6.el8_10  -y \
-  && dnf -y install python3.12 python3.12-pip python3.12-setuptools \
-  && dnf -y upgrade python3.12 \
-  && python3.12 -m pip install --no-cache-dir --upgrade pip setuptools \
-  && python3.12 -c "import setuptools; print('✅ setuptools version:', setuptools.__version__)" \
-  && rpm -q \
-      python3.12 python3.12-setuptools libxml2 openldap sqlite-libs gnutls \
-  && dnf clean all
+      libarchive-3.3.3-6.el8_10 \
+      && dnf clean all
+      
+# Install Python 3.12.4 from source (patched version)
+RUN cd /usr/src && \
+    wget https://www.python.org/ftp/python/${PYTHON_VERSION}/Python-${PYTHON_VERSION}.tgz && \
+    tar xzf Python-${PYTHON_VERSION}.tgz && \
+    cd Python-${PYTHON_VERSION} && \
+    ./configure --enable-optimizations --prefix=/usr/local && \
+    make -j$(nproc) && \
+    make altinstall && \
+    ln -s /usr/local/bin/python3.12 /usr/bin/python3.12 && \
+    ln -s /usr/local/bin/pip3.12 /usr/bin/pip3.12 && \
+    cd / && rm -rf /usr/src/Python-${PYTHON_VERSION}*
 
-# Install CVE fixed packages manually
+# Upgrade pip and setuptools securely
+RUN python3.12 -m pip install --no-cache-dir --upgrade pip setuptools
+
+# Verify installations
+RUN python3.12 -V && \
+    python3.12 -c "import setuptools; print('✅ setuptools version:', setuptools.__version__)" && \
+    pip3.12 --version
+
+# Optional: clean up cached files (can be skipped in dev)
+RUN dnf clean all && rm -rf /var/cache/dnf /root/.cache /tmp/*
+
+ # Install CVE fixed packages manually
 RUN wget https://tsn.miraclelinux.com/system/files/AXS8/x86_64/UPDATE/RPMS/expat-2.2.5-17.el8_10.x86_64.rpm && \
     rpm -Uvh --force expat-2.2.5-17.el8_10.x86_64.rpm && \
     rm expat-2.2.5-17.el8_10.x86_64.rpm && \
