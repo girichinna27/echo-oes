@@ -6,6 +6,7 @@ on:
     - OES-1.33.x
 env:
   GRADLE_OPTS: -Dorg.gradle.daemon=false -Xmx6g -Xms6g
+  NEXUS_VERSION: 1.33.X-SNAPSHOT
 
 jobs:
   publish-echo:
@@ -20,9 +21,7 @@ jobs:
         with:
           java-version: 17
           distribution: 'temurin'
-      - name: Build
-        env:
-          NEXUS_VERSION: 1.33.0-SNAPSHOT
+      - name: Echo-Build
         run: |
             
               cat <<EOF>> patch
