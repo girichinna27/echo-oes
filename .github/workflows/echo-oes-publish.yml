@@ -3,7 +3,7 @@ name: Branch Build echo publish 1.33
 on:
   push:
     branches:
-    - OES-1.33.x
+    - NOES-1.33.x
 env:
   GRADLE_OPTS: -Dorg.gradle.daemon=false -Xmx6g -Xms6g
   NEXUS_VERSION: 1.33.X-SNAPSHOT
