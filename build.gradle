@@ -31,7 +31,7 @@ allprojects {
 subprojects {
   group = "io.spinnaker.echo"
 
-  if ([korkVersion, fiatVersion].find { it.endsWith("-SNAPSHOT") }) {
+  /*if ([korkVersion, fiatVersion].find { it.endsWith("-SNAPSHOT") }) {
     repositories {
        maven{
           url = "NEXUS_URL"
@@ -41,7 +41,20 @@ subprojects {
                          }
       }
     }
+  }*/
+   if ([korkVersion]!=null)  {
+    repositories {
+      mavenCentral()
+      maven{
+        url  "NEXUS_URL"
+        credentials {
+                    username = "NEXUS_USERNAME"
+                    password = "NEXUS_PASSWORD"
+                     }
+      }
+    }
   }
+
 
   if (name != "echo-bom") {
     apply plugin: "java-library"
