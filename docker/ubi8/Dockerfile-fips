@@ -22,7 +22,7 @@ RUN java --list-modules | cut -d'@' -f1 > modules && \
 FROM registry.access.redhat.com/ubi8/ubi:8.8 AS java-base
 
 # Environment setup
-ENV JAVA_HOME=/opsmx-java-runtime \
+ENV JAVA_HOME=/usr/lib/jvm/java-17 \
     PATH=$JAVA_HOME/bin:$PATH \
     WORK_DIR=/opsmx/workdir \
     CONF_DIR=/opsmx/conf \
