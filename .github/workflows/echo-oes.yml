@@ -112,16 +112,16 @@ jobs:
           IMAGENAME: ${{ needs.build-echo.outputs.echo }}
         run: |
           echo "Sending build event to SSD..."
-      
+            
           echo "---- CURL COMMAND OUTPUT ----"
           echo "jobname: $JOB_NAME"
           echo "buildnumber: $BUILD_NUMBER"
           echo "joburl: $JOB_URL"
           echo "builduser: ssdadmin@opsmx.io"
           echo "giturl: $GIT_URL"
-          echo "gitbranch: $BRANCH_NAME",
-          echo "image: $IMAGENAME
-          echo "service": "my-service"
+          echo "gitbranch: $BRANCH_NAME"
+          echo "image: $IMAGENAME"
+          echo "service: my-service"
       
           echo "---- Executing Webhook ----"    
           curl --location "https://ssddemo.ssd-uat.opsmx.org/webhook/v1/ssd" \
