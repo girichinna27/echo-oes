@@ -112,7 +112,26 @@ jobs:
           IMAGENAME: ${{ needs.build-echo.outputs.echo }}
         run: |
           echo "Sending build event to SSD..."
-
+          echo "::add-mask::$SSD_TOKEN"
+      
+          echo "---- CURL COMMAND (Resolved) ----"
+          echo curl --location "$SSD_URL/webhook/v1/ssd" \
+            --header 'Content-Type: application/json' \
+            --header "X-OpsMx-Auth: *****MASKED*****" \
+            --data "{
+              \"jobname\": \"$JOB_NAME\",
+              \"buildnumber\": \"$BUILD_NUMBER\",
+              \"joburl\": \"$JOB_URL\",
+              \"builduser\": \"ssdadmin@opsmx.io\",
+              \"giturl\": \"$GIT_URL\",
+              \"gitbranch\": \"$BRANCH_NAME\",
+              \"artifacts\": [
+                { \"image\": \"$IMAGENAME\" },
+                { \"service\": \"my-service" }
+              ]
+            }"
+      
+          echo "---- Executing Webhook ----"    
           curl --location "$SSD_URL/webhook/v1/ssd" \
             --header 'Content-Type: application/json' \
             --header "X-OpsMx-Auth: $SSD_TOKEN" \
