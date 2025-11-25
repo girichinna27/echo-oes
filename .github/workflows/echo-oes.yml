@@ -111,19 +111,7 @@ jobs:
           BRANCH_NAME: ${{ github.ref_name }}
           IMAGENAME: ${{ env.CONTAINER_REGISTRY }}/${{ steps.build_variables.outputs.REPO }}:${{ steps.build_variables.outputs.VERSION }}-${{ steps.build_variables.outputs.GITHASH }}-${{ steps.build_variables.outputs.BUILDDATE }}
         run: |
-          echo "Sending build event to SSD..."
-            
-          echo "---- CURL COMMAND OUTPUT ----"
-          echo "jobname: $JOB_NAME"
-          echo "buildnumber: $BUILD_NUMBER"
-          echo "joburl: $JOB_URL"
-          echo "builduser: ssdadmin@opsmx.io"
-          echo "giturl: $GIT_URL"
-          echo "gitbranch: $BRANCH_NAME"
-          echo "image: $IMAGENAME"
-          echo "service: my-service"
-      
-          echo "---- Executing Webhook ----"    
+          echo "Sending build event to SSD..."          
           curl --location "https://ssddemo.ssd-uat.opsmx.org/webhook/v1/ssd" \
             --header 'Content-Type: application/json' \
             --header "X-OpsMx-Auth: eyJhbGciOiJSUzI1NiIsImtpZCI6IjgzNzBkMDlkLWYxMDAtNDQ3OS1hYTI0LWY3YTc2YTk4NWNjNCIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJPcHNNeCIsImF1ZCI6WyJzc2Qub3BzbXguaW8iXSwiZXhwIjoxNzk3NjczNTQ2LCJuYmYiOjE3NjM1NDU1NDYsImp0aSI6ImFiY2QxMjM0Iiwic3NkLm9wc214LmlvIjp7InR5cGUiOiJpbnRlZ3JhdGlvbi92MSIsIm9yZ0lEIjoiYzc3ZDczZGMtYzc3NS00NDc4LWFjYzktM2QxZTAxNTY0OGY3IiwidGVhbUlEIjoiZTQ2NTNlZWYtMzM3My00NjMyLWIyMzctZTE4M2YwODg1OGE5In19.u-54G9pM-rhRlsVqCbW70SGrZhyZi3fvrSjr7H4SeF8WQSuahEnK4jSPFYMye_ovXi0jm1BIPgxuovwVHXdgpw4AQlkdrizaBCQ1okFHEkAfc5XiMiNpw4XPXSCUD1L9dbV8GoUf_Roe8-vHdYHpY26ch2NlWXEPh6FkHtshKzYzga1EaUMnLgGzLi_n9pBGP3v4rBef-Y2CJ60jXYgU27IzUiBfszrxrwwLlIFhPoq0CPA0utiuWKQZWsy6qTEn5dDjVO-sBlwZeJ_TPb1jtQG6c64D-kb4xsdB-bsAULOiRvGo1Zi8f-jwxQXlIHQR_7HpmCOFKnyrVsBLkFzeZQ" \
