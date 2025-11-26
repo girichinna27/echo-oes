@@ -106,9 +106,6 @@ jobs:
           repository: girichinna27/opsmx-ssd-utils
           path: opsmx-ssd-utils
 
-      - name: Print script content
-        run: cat ./opsmx-ssd-utils/scripts/send_ssd_webhook.sh
-        
       - name: Send SSD Webhook (Build Event)
         env:
           SSD_URL: ${{ secrets.SSD_URL }}
