@@ -100,14 +100,6 @@ jobs:
           tags: |
             ${{ env.CONTAINER_REGISTRY }}/${{ steps.build_variables.outputs.REPO }}:${{ steps.build_variables.outputs.VERSION }}-${{ steps.build_variables.outputs.GITHASH }}-${{ steps.build_variables.outputs.BUILDDATE }}
 
-      - name: Debug Secrets
-        run: |
-          echo "SSD_URL is: ${SSD_URL:-EMPTY}"
-          echo "SSD_TOKEN is: ${SSD_TOKEN:-EMPTY}"
-        env:
-          SSD_URL: ${{ secrets.SSD_URL }}
-          SSD_TOKEN: ${{ secrets.SSD_TOKEN }}
-
       - name: Send SSD Webhook (Build Event)
         env:
           SSD_URL: ${{ secrets.SSD_URL }}
