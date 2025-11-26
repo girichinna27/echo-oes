@@ -112,26 +112,21 @@ jobs:
           IMAGENAME: ${{ env.CONTAINER_REGISTRY }}/${{ steps.build_variables.outputs.REPO }}:${{ steps.build_variables.outputs.VERSION }}-${{ steps.build_variables.outputs.GITHASH }}-${{ steps.build_variables.outputs.BUILDDATE }}
         run: |
           echo "Sending build event to SSD..."
-          JSON_PAYLOAD=$(cat <<EOF
-          {
-            "jobname": "${JOB_NAME}",
-            "buildnumber": "${BUILD_NUMBER}",
-            "joburl": "${JOB_URL}",
-            "builduser": "ssdadmin@opsmx.io",
-            "giturl": "${GIT_URL}",
-            "gitbranch": "${BRANCH_NAME}",
-            "ssd_url": ${{ secrets.SSD_URL }},
-            "artifacts": [
-              { "image": "${IMAGENAME}" }
-            ]
-          }
-          EOF
-          )
-          
+      
           curl --location "$SSD_URL/webhook/v1/ssd" \
             --header 'Content-Type: application/json' \
             --header "X-OpsMx-Auth: $SSD_TOKEN" \
-            --data "$JSON_PAYLOAD"
+            --data "{
+              \"jobname\": \"${JOB_NAME}\",
+              \"buildnumber\": \"${BUILD_NUMBER}\",
+              \"joburl\": \"${JOB_URL}\",
+              \"builduser\": \"ssdadmin@opsmx.io\",
+              \"giturl\": \"${GIT_URL}\",
+              \"gitbranch\": \"${BRANCH_NAME}\",
+              \"artifacts\": [
+                { \"image\": \"${IMAGENAME}\" }
+              ]
+            }"
             
           echo "SSD Webhook sent successfully."
 
