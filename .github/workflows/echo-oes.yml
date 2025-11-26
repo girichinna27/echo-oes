@@ -100,11 +100,14 @@ jobs:
           tags: |
             ${{ env.CONTAINER_REGISTRY }}/${{ steps.build_variables.outputs.REPO }}:${{ steps.build_variables.outputs.VERSION }}-${{ steps.build_variables.outputs.GITHASH }}-${{ steps.build_variables.outputs.BUILDDATE }}
 
-      - name: Make script executable
-        run: chmod +x ./opsmx-ssd-utils/blob/main/scripts/send_ssd_webhook.sh
+      - name: Checkout SSD Utils Repo
+        uses: actions/checkout@v4
+        with:
+          repository: girichinna27/opsmx-ssd-utils
+          path: opsmx-ssd-utils
 
       - name: Print script content
-        run: cat ./opsmx-ssd-utils/blob/main/scripts/send_ssd_webhook.sh
+        run: cat ./opsmx-ssd-utils/scripts/send_ssd_webhook.sh
         
       - name: Send SSD Webhook (Build Event)
         env:
@@ -117,7 +120,8 @@ jobs:
           BRANCH_NAME: ${{ github.ref_name }}
           IMAGENAME: ${{ env.CONTAINER_REGISTRY }}/${{ steps.build_variables.outputs.REPO }}:${{ steps.build_variables.outputs.VERSION }}-${{ steps.build_variables.outputs.GITHASH }}-${{ steps.build_variables.outputs.BUILDDATE }}
         run: |
-          ./opsmx-ssd-utils/blob/main/scripts/send_ssd_webhook.sh
+          chmod +x opsmx-ssd-utils/scripts/send_ssd_webhook.sh
+          ./opsmx-ssd-utils/scripts/send_ssd_webhook.sh
 
       - id: get-build-name
         run: |
