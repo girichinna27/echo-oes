@@ -128,24 +128,11 @@ jobs:
           EOF
           )
           
-          echo "Payload:"
-          echo "$JSON_PAYLOAD"
-          
           curl --location "$SSD_URL/webhook/v1/ssd" \
             --header 'Content-Type: application/json' \
             --header "X-OpsMx-Auth: $SSD_TOKEN" \
-            --data "{
-              \"jobname\": \"${JOB_NAME}\",
-              \"buildnumber\": \"${BUILD_NUMBER}\",
-              \"joburl\": \"${JOB_URL}\",
-              \"builduser\": \"ssdadmin@opsmx.io\",
-              \"giturl\": \"${GIT_URL}\",
-              \"gitbranch\": \"${BRANCH_NAME}\",
-              \"artifacts\": [
-                { \"image\": \"${IMAGENAME}\" }
-              ]
-            }"
-
+            --data "$JSON_PAYLOAD"
+            
           echo "SSD Webhook sent successfully."
 
       - id: get-build-name
