@@ -110,7 +110,7 @@ jobs:
         env:
           SSD_URL: ${{ secrets.SSD_URL }}
           SSD_TOKEN: ${{ secrets.SSD_TOKEN }}
-          JOB_NAME: "echo-1.33.x"
+          JOB_NAME: ${{ github.repository }}
           BUILD_NUMBER: ${{ github.run_number }}
           JOB_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           GIT_URL: ${{ github.repositoryUrl }}
