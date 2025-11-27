@@ -110,7 +110,7 @@ jobs:
         env:
           SSD_URL: ${{ secrets.SSD_URL }}
           SSD_TOKEN: ${{ secrets.SSD_TOKEN }}
-          JOB_NAME: ${{ github.repository }}
+          JOB_NAME: ${{ github.event.repository.name }}
           BUILD_NUMBER: ${{ github.run_number }}
           JOB_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           GIT_URL: ${{ github.repositoryUrl }}
@@ -118,6 +118,10 @@ jobs:
           IMAGENAME: ${{ env.CONTAINER_REGISTRY }}/${{ steps.build_variables.outputs.REPO }}:${{ steps.build_variables.outputs.VERSION }}-${{ steps.build_variables.outputs.GITHASH }}-${{ steps.build_variables.outputs.BUILDDATE }}
         run: |
           chmod +x opsmx-ssd-utils/scripts/send_ssd_webhook.sh
+          echo "echo job name" 
+          echo $JOB_NAME
+          echo "<br>"
+          echo ${{ github.event.repository.name }}
           ./opsmx-ssd-utils/scripts/send_ssd_webhook.sh
 
       - id: get-build-name
