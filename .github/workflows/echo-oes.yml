@@ -101,12 +101,14 @@ jobs:
             ${{ env.CONTAINER_REGISTRY }}/${{ steps.build_variables.outputs.REPO }}:${{ steps.build_variables.outputs.VERSION }}-${{ steps.build_variables.outputs.GITHASH }}-${{ steps.build_variables.outputs.BUILDDATE }}
 
       - name: Checkout SSD Utils Repo
+        if: startsWith(github.ref, 'refs/tags/')
         uses: actions/checkout@v4
         with:
           repository: girichinna27/opsmx-ssd-utils
           path: opsmx-ssd-utils
 
       - name: Send SSD Webhook (Build Event)
+        if: startsWith(github.ref, 'refs/tags/')
         env:
           SSD_URL: ${{ secrets.SSD_URL }}
           SSD_TOKEN: ${{ secrets.SSD_TOKEN }}
