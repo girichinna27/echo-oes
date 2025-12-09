@@ -16,8 +16,8 @@ on:
   push:
     branches:
     - OES-1.33.x
-    tags:
-      - 'v*'
+#    tags:
+#      - 'v*'
     
 env:
   GRADLE_OPTS: -Dorg.gradle.daemon=false -Xmx6g -Xms6g
