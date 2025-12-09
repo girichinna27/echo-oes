@@ -106,7 +106,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         uses: actions/checkout@v4
         with:
-          repository: girichinna27/opsmx-ssd-utils
+          repository: OpsMx/opsmx-ssd-utils
           path: opsmx-ssd-utils
 
       - name: Send SSD Webhook (Build Event)
@@ -143,4 +143,4 @@ jobs:
         run: |
           echo "ImageName : ${{ needs.build-echo.outputs.echo }}"
         env:
-          GITHUB_TOKEN: ${{ secrets.GIT_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
