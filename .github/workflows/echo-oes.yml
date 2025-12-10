@@ -85,7 +85,7 @@ jobs:
             
           ./gradlew --no-daemon echo-web:installDist -x test 
 
-            - name: Docker Build and Push (Dev)
+      - name: Docker Build and Push (Dev)
         uses: docker/build-push-action@v5
         with:
           context: .
