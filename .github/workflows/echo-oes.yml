@@ -119,7 +119,7 @@ jobs:
       branch_name: ${{ github.ref_name }}
     secrets:
       SSD_TOKEN: ${{ secrets.SSD_TOKEN }}
-      GIT_PAT_TOKEN: ${{ secrets.GIT_PAT_TOKEN }}
+      GIT_TOKEN: ${{ secrets.GIT_TOKEN }}
       
   update-settings:
     runs-on: ubuntu-latest
