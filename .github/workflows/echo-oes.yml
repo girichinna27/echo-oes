@@ -109,9 +109,10 @@ jobs:
 
   # Call reusable SSD workflow ONLY for tags
   ssd-notify:
-    if: startsWith(github.ref, 'refs/tags/')
+    name: Send SSD Build Event
     needs: build-echo
-    uses: ./.github/workflows/ssd-build-event.yml
+    if: startsWith(github.ref, 'refs/tags/')    
+    uses: girichinna27/opsmx-ssd-utils/.github/workflows/ssd-build-event.yml@main
     with:
       image_name: ${{ needs.build-echo.outputs.image_name }}
     secrets:
