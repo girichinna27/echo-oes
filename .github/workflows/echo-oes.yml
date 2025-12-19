@@ -83,30 +83,30 @@ jobs:
           sed -e 's|NEXUS_URL|${{ secrets.NEXUS_URL }}|' -i settings.gradle
           sed -e 's|NEXUS_URL|${{ secrets.NEXUS_URL }}|' -i build.gradle
             
-          #./gradlew --no-daemon echo-web:installDist -x test 
+          ./gradlew --no-daemon echo-web:installDist -x test 
 
-      # - name: Docker Build and Push (FIPS)
-      #   uses: docker/build-push-action@v5
-      #   with:
-      #     context: .
-      #     file: docker/ubi8/Dockerfile-fips
-      #     push: true
-      #     platforms: linux/amd64
-      #     build-args: |
-      #       TARGETARCH=amd64
-      #       CUSTOMPLUGIN_RELEASE_NAME=${{ steps.build_variables.outputs.CUSTOMPLUGIN_RELEASE_NAME }}
-      #       CUSTOMPLUGIN_RELEASEORG=${{ steps.build_variables.outputs.CUSTOMPLUGIN_RELEASEORG }}
-      #       CUSTOMPLUGIN_RELEASEREPO=${{ steps.build_variables.outputs.CUSTOMPLUGIN_RELEASEREPO }}
-      #       CUSTOMPLUGIN_RELEASE_ZIP_VERSION=${{ steps.build_variables.outputs.CUSTOMPLUGIN_RELEASE_ZIP_VERSION }}
-      #       CUSTOMPLUGIN_RELEASE_SRC_VERSION=${{ steps.build_variables.outputs.CUSTOMPLUGIN_RELEASE_SRC_VERSION}}
-      #     tags: |
-      #       ${{ env.CONTAINER_REGISTRY }}/${{ steps.build_variables.outputs.REPO }}:${{ steps.build_variables.outputs.VERSION }}-${{ steps.build_variables.outputs.GITHASH }}-${{ steps.build_variables.outputs.BUILDDATE }}
+      - name: Docker Build and Push (FIPS)
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: docker/ubi8/Dockerfile-fips
+          push: true
+          platforms: linux/amd64
+          build-args: |
+            TARGETARCH=amd64
+            CUSTOMPLUGIN_RELEASE_NAME=${{ steps.build_variables.outputs.CUSTOMPLUGIN_RELEASE_NAME }}
+            CUSTOMPLUGIN_RELEASEORG=${{ steps.build_variables.outputs.CUSTOMPLUGIN_RELEASEORG }}
+            CUSTOMPLUGIN_RELEASEREPO=${{ steps.build_variables.outputs.CUSTOMPLUGIN_RELEASEREPO }}
+            CUSTOMPLUGIN_RELEASE_ZIP_VERSION=${{ steps.build_variables.outputs.CUSTOMPLUGIN_RELEASE_ZIP_VERSION }}
+            CUSTOMPLUGIN_RELEASE_SRC_VERSION=${{ steps.build_variables.outputs.CUSTOMPLUGIN_RELEASE_SRC_VERSION}}
+          tags: |
+            ${{ env.CONTAINER_REGISTRY }}/${{ steps.build_variables.outputs.REPO }}:${{ steps.build_variables.outputs.VERSION }}-${{ steps.build_variables.outputs.GITHASH }}-${{ steps.build_variables.outputs.BUILDDATE }}
 
       - id: get-build-name
         run: |
           imageName="${{ env.CONTAINER_REGISTRY }}/${{ steps.build_variables.outputs.REPO }}:${{ steps.build_variables.outputs.VERSION }}-${{ steps.build_variables.outputs.GITHASH }}-${{ steps.build_variables.outputs.BUILDDATE }}"
 
-          imageName="hhhh"
+         
            echo "echo=$imageName" >> $GITHUB_OUTPUT
            
            echo $imageName
