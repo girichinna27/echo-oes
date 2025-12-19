@@ -105,7 +105,8 @@ jobs:
       - id: get-build-name
         run: |
           #imageName="${{ env.CONTAINER_REGISTRY }}/${{ steps.build_variables.outputs.REPO }}:${{ steps.build_variables.outputs.VERSION }}-${{ steps.build_variables.outputs.GITHASH }}-${{ steps.build_variables.outputs.BUILDDATE }}"
-          imageName="${{ env.CONTAINER_REGISTRY }}"
+          #imageName="${{ env.CONTAINER_REGISTRY }}"
+           imageName="${{ steps.build_variables.outputs.REPO }}"
          
            echo "echo=$imageName" >> $GITHUB_OUTPUT
            
