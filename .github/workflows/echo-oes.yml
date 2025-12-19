@@ -105,8 +105,11 @@ jobs:
       - id: get-build-name
         run: |
           imageName="${{ env.CONTAINER_REGISTRY }}/${{ steps.build_variables.outputs.REPO }}:${{ steps.build_variables.outputs.VERSION }}-${{ steps.build_variables.outputs.GITHASH }}-${{ steps.build_variables.outputs.BUILDDATE }}"
-          # echo "echo=$imageName" >> $GITHUB_OUTPUT
-           echo "echo=treeeee" >> $GITHUB_OUTPUT
+
+          imageName="hhhh"
+           echo "echo=$imageName" >> $GITHUB_OUTPUT
+           
+           echo $imageName
       # - name: Debug image name
       #   run: echo "IMAGE NAME = ${{ steps.get-build-name.outputs.echo }}"
           
