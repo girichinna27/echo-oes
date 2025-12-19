@@ -106,6 +106,9 @@ jobs:
         run: |
           imageName="${{ env.CONTAINER_REGISTRY }}/${{ steps.build_variables.outputs.REPO }}:${{ steps.build_variables.outputs.VERSION }}-${{ steps.build_variables.outputs.GITHASH }}-${{ steps.build_variables.outputs.BUILDDATE }}"
           echo "echo=$imageName" >> $GITHUB_OUTPUT
+      - name: Set Output
+        id: step1
+        run: echo "::set-output name=echo::$imageName"        
           
       - name: Debug image name
         run: echo "IMAGE NAME = ${{ steps.get-build-name.outputs.echo }}"
