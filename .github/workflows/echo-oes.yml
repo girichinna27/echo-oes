@@ -117,9 +117,9 @@ jobs:
       image_name: ${{ needs.build-echo.outputs.echo }}
       job_name:    ${{ github.event.repository.name }}
       branch_name: ${{ github.ref_name }}
-    secrets: inherit
-#      SSD_TOKEN: ${{ secrets.SSD_TOKEN }}
-#      GIT_TOKEN: ${{ secrets.GIT_TOKEN }}
+    secrets: 
+      SSD_TOKEN: ${{ secrets.SSD_TOKEN }}
+      GIT_TOKEN: ${{ secrets.GIT_TOKEN }}
 
       
   update-settings:
