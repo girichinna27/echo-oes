@@ -69,7 +69,7 @@ jobs:
         uses: docker/login-action@v3
         with:
           registry: quay.io
-          username: ${{ secrets.QUAY_USERNAME }}
+          username: "girichinna27"
           password: ${{ secrets.QUAY_KEY }}
 
       - name: Build Echo
@@ -105,8 +105,8 @@ jobs:
       - id: get-build-name
         run: |
           #imageName="${{ env.CONTAINER_REGISTRY }}/${{ steps.build_variables.outputs.REPO }}:${{ steps.build_variables.outputs.VERSION }}-${{ steps.build_variables.outputs.GITHASH }}-${{ steps.build_variables.outputs.BUILDDATE }}"
-          #imageName="${{ env.CONTAINER_REGISTRY }}"
-           imageName="${{ steps.build_variables.outputs.REPO }}"
+          imageName="${{ env.CONTAINER_REGISTRY }}"
+          # imageName="${{ steps.build_variables.outputs.REPO }}"
          
            echo "echo=$imageName" >> $GITHUB_OUTPUT
            
