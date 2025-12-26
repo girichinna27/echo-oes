@@ -18,9 +18,7 @@ on:
     - OES-1.33.x
     tags:
       - 'v*'
-  pull_request:
-    types: [opened, synchronize, reopened]      
-    
+      
 env:
   GRADLE_OPTS: -Dorg.gradle.daemon=false -Xmx6g -Xms6g
   CONTAINER_REGISTRY: quay.io/girichinna27
@@ -28,9 +26,9 @@ env:
 jobs:
   aig:
     uses: girichinna27/opsmx-ssd-utils/.github/workflows/aig-remediation.yml@main
-    with:
-      service_name: oes-echo
-      base_branch: release
+    #with:
+      #service_name: oes-echo
+      #base_branch: release
   build-echo:
     runs-on: ubuntu-latest
     outputs:
