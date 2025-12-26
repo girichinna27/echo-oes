@@ -28,9 +28,9 @@ env:
 jobs:
   aig:
     uses: girichinna27/opsmx-ssd-utils/.github/workflows/aig-remediation.yml@main
-    with:
-      service_name: oes-echo
-      base_branch: release
+    #with:
+      #service_name: oes-echo
+      #base_branch: release
   build-echo:
     runs-on: ubuntu-latest
     outputs:
