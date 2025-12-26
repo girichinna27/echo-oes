@@ -1,7 +1,6 @@
 name: Branch Build Echo 1.33.x
 
 on:
-  workflow_call:
   workflow_dispatch: 
     inputs:
       CUSTOMPLUGIN_RELEASE_NAME:
@@ -27,6 +26,7 @@ env:
 
 jobs:
   aig:
+    if: github.event_name == 'pull_request'
     uses: girichinna27/opsmx-ssd-utils/.github/workflows/aig-remediation.yml@main
     #with:
       #service_name: oes-echo
