@@ -16,6 +16,10 @@ on:
   push:
     branches:
     - OES-1.33.x
+    tags:
+      - 'v*'
+  pull_request:
+    types: [opened, synchronize, reopened]      
     
 env:
   GRADLE_OPTS: -Dorg.gradle.daemon=false -Xmx6g -Xms6g
